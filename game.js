@@ -234,7 +234,8 @@ function menu(ignite=false) {
     el('span','menu-lettering',hit,label);
     position(hit,49,y,w,10);
     const glow = img(asset,'layer menu-glow');
-    if (offset) glow.style.translate = '-0.55% '+offset+'%';
+    if (label === '成就') glow.style.translate = '-0.55% -10.5%';
+    else if (offset) glow.style.translate = '-0.55% '+offset+'%';
   }
   if (first) {
     entry('开始',51,'start-lit',start,17);
