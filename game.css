@@ -107,6 +107,9 @@ body:has(.opening-view){background:#15110f}
 .storm-progress{position:absolute;left:11%;bottom:7%;width:78%;height:5%;accent-color:#69ab82;pointer-events:none}
 .storm-shake{animation:storm-shake .18s linear infinite}
 @keyframes storm-shake{0%,100%{transform:scale(1.03) translateX(-.5%)}50%{transform:scale(1.03) translateX(.5%)}}
+.storm-transition{z-index:3;pointer-events:auto;animation:storm-transition 1.4s ease-in-out both}
+@keyframes storm-transition{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.storm-transition{animation-duration:.01ms}}
 @media(prefers-reduced-motion:reduce){.storm-shake,.storm-hit.storm-prompt,.wake-call,.approaching-shadow{animation:none}.approaching-shadow{opacity:.85}}
 .pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .pan-still{overflow:hidden;pointer-events:none}

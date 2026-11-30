@@ -864,7 +864,14 @@ function stormChallenge() {
     ended = true;
     background.classList.remove('storm-shake');
     hit.disabled = true;
-    later(500,() => go('outside'),token);
+    arm.remove();
+    gauge.remove();
+    later(350,() => {
+      go('outside');
+      const transition = img('storm','layer storm-transition');
+      transition.addEventListener('animationend',() => transition.remove(),{once:true});
+      later(1500,() => transition.remove());
+    },token);
   }
 }
 const scenes = {
