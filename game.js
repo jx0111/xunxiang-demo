@@ -234,15 +234,15 @@ function menu(ignite=false) {
     el('span','menu-lettering',hit,label);
     position(hit,49,y,w,10);
     const glow = img(asset,'layer menu-glow');
-    if (offset) glow.style.translate = '0 '+offset+'%';
+    if (offset) glow.style.translate = '-0.55% '+offset+'%';
   }
   if (first) {
     entry('开始',51,'start-lit',start,17);
     return;
   }
-  entry('继续寻像',34,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene),24,7);
-  entry('重新开始',46,'restart-lit',start,24,7);
-  entry('成就',58,'awards-lit',achievements,14,-5);
+  entry('继续寻像',34,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene),24,6.7);
+  entry('重新开始',46,'restart-lit',start,24,6.7);
+  entry('成就',58,'awards-lit',achievements,14,-5.3);
 }
 const awards = ['未选择的路','博物馆不妙夜','第一次出门远行','种下一棵树最好的时间'];
 function achievements() {
