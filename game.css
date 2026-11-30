@@ -3,6 +3,9 @@
 :root:lang(en){font-family:Arial,system-ui,sans-serif}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0e0d0c}
 .shell{width:min(100vw,177.78dvh);position:relative;-webkit-user-select:none;user-select:none}
+#fullscreen-toggle{position:absolute;z-index:6;top:8px;left:8px;padding:.35em .65em;font-size:.8rem;background:#39291edb;white-space:nowrap}
+#fullscreen-toggle:hover,#fullscreen-toggle:focus-visible{background:#6a4932}
+.embedded #fullscreen-toggle{left:135px}
 header{position:absolute;z-index:4;top:8px;right:142px;display:flex;align-items:center;gap:12px}
 #language{position:absolute;z-index:5;top:8px;right:8px;display:flex;min-height:34px;padding:2px;gap:2px;border:1px solid #b99364;border-radius:5px;background:#39291e;box-shadow:0 2px 9px #0008}
 #language button{border:0;border-radius:3px;background:transparent;color:#edcfaa;padding:.3em .66em;font-size:.85rem;font-weight:700;white-space:nowrap}
@@ -38,7 +41,7 @@ body:has(.opening-view){background:#15110f}
 .menu-hit{position:absolute;z-index:2;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;color:transparent}
 .menu-hit:hover,.menu-hit:focus-visible,.menu-hit:active{background:transparent}
 .menu-hit:focus-visible{outline:1px solid #f4cf8c;outline-offset:3px}
-.clear-save{position:absolute;z-index:4;top:clamp(28px,3.6vw,42px);left:clamp(8px,1.3vw,20px);padding:.25em .4em;border:0;background:transparent;color:#b4a397;font-size:.75rem}
+.clear-save{position:absolute;z-index:4;top:52px;left:clamp(8px,1.3vw,20px);padding:.25em .4em;border:0;background:transparent;color:#b4a397;font-size:.75rem}
 .clear-save:hover,.clear-save:focus-visible{background:#332721;color:#f7e6c7}
 .menu-glow{opacity:0;transition:opacity .22s ease}
 .menu-hit:hover+.menu-glow,.menu-hit:focus-visible+.menu-glow,.menu-hit:active+.menu-glow{opacity:1;z-index:1}
@@ -164,8 +167,10 @@ body:has(.opening-view){background:#15110f}
   .watch-spirit{touch-action:none}
   .pan:not(.pan-still){touch-action:pan-x}
   #language button,#chapter-navigation button{min-height:36px}
+  #fullscreen-toggle{min-height:36px}
 }
 @media(max-width:600px) and (orientation:portrait){
+  #fullscreen-toggle,.embedded #fullscreen-toggle{top:-94px;left:8px}
   #language,header{top:-94px}
   #chapter-navigation{top:-47px}
   header strong,header span{display:none}
@@ -177,4 +182,16 @@ body:has(.opening-view){background:#15110f}
   .story-options button{min-height:32px}
   #panel,.rhythm-view #panel{top:100%;bottom:auto;left:0;right:0;max-width:none;padding:.5rem .65rem}
   #panel button{min-height:36px}
+}
+body.game-fullscreen{overflow:hidden}
+.game-fullscreen .shell{position:fixed;left:50%;top:50%;width:100vw;height:100dvh;transform:translate(-50%,-50%)}
+.game-fullscreen #stage{width:100%;height:100%;aspect-ratio:auto}
+.game-fullscreen #fullscreen-toggle,.game-fullscreen #language,.game-fullscreen header{top:8px}
+.game-fullscreen #chapter-navigation{top:49px}
+@media(pointer:coarse) and (orientation:portrait){
+  .game-fullscreen .shell{width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+  .game-fullscreen #panel,.game-fullscreen .rhythm-view #panel{top:auto;bottom:3%;left:3%;right:auto;max-width:90%}
+  .game-fullscreen .rhythm-view #panel{inset:auto 0 0;max-width:none}
+  .game-fullscreen .dialogue-box{min-height:21%;padding-bottom:3.7%}
+  .game-fullscreen .story-options{top:19.8%;height:31%}
 }

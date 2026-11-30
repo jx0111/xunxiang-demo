@@ -4,6 +4,7 @@ const shell = document.querySelector('.shell');
 const panel = document.querySelector('#panel');
 const chapter = document.querySelector('#chapter');
 const navigation = document.querySelector('#chapter-navigation');
+const fullscreenToggle = document.querySelector('#fullscreen-toggle');
 const media = name => 'media/' + name;
 const key = 'grotto-journey-v1';
 const languageKey = 'grotto-journey-language';
@@ -11,6 +12,28 @@ const languageButtons = document.querySelectorAll('[data-game-lang]');
 let language = 'zh-Hans';
 try { if (localStorage.getItem(languageKey) === 'en') language = 'en'; } catch {}
 let refreshDialogue = null;
+function setFullscreen(active) {
+  document.body.classList.toggle('game-fullscreen',active);
+  fullscreenToggle.setAttribute('aria-pressed',String(active));
+  copy(fullscreenToggle,active ? '退出全屏' : '进入全屏');
+}
+async function toggleFullscreen() {
+  if (document.body.classList.contains('game-fullscreen')) {
+    setFullscreen(false);
+    window.screen.orientation?.unlock?.();
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    return;
+  }
+  setFullscreen(true);
+  try {
+    await document.documentElement.requestFullscreen?.();
+    if (document.fullscreenElement && matchMedia('(pointer: coarse)').matches) {
+      await window.screen.orientation?.lock?.('landscape');
+    }
+  } catch {
+    // The viewport-sized layout also works when the browser denies fullscreen or orientation lock.
+  }
+}
 function translate(value) {
   if (language !== 'en') return value;
   if (Object.hasOwn(english,value)) return english[value];
@@ -652,7 +675,10 @@ function watch() {
   };
   spirit.onpointermove = event => {
     if (drag?.id !== event.pointerId) return;
-    const x = event.clientX-drag.x, y = event.clientY-drag.y;
+    const dx = event.clientX-drag.x, dy = event.clientY-drag.y;
+    const rotated = document.body.classList.contains('game-fullscreen') &&
+      matchMedia('(pointer: coarse) and (orientation: portrait)').matches;
+    const x = rotated ? dy : dx, y = rotated ? -dx : dy;
     if (!drag.moved && Math.hypot(x,y) <= 8) return;
     drag.moved = true;
     idle.hidden = true;
@@ -972,6 +998,12 @@ const scenes = {
   ])
 };
 document.querySelector('#menu').onclick = menu;
+fullscreenToggle.onclick = toggleFullscreen;
+document.addEventListener('fullscreenchange',() => {
+  if (document.fullscreenElement || !document.body.classList.contains('game-fullscreen')) return;
+  window.screen.orientation?.unlock?.();
+  setFullscreen(false);
+});
 navigation.querySelector('#previous-chapter').onclick = () => jumpChapter(-1);
 navigation.querySelector('#next-chapter').onclick = () => jumpChapter(1);
 navigation.querySelector('#previous-step').onclick = previousStep;
@@ -999,5 +1031,7 @@ copy(navigation,'章节导航','aria-label');
 copy(navigation.querySelector('#previous-step'),'上一步');
 copy(navigation.querySelector('#previous-chapter'),'上一章节');
 copy(navigation.querySelector('#next-chapter'),'下一章节');
+if (window.self !== window.top) document.body.classList.add('embedded');
+setFullscreen(false);
 menu(true);
 updateLanguage();

@@ -1,4 +1,6 @@
 const english = {
+  "进入全屏": "Enter Full Screen",
+  "退出全屏": "Exit Full Screen",
   "章节导航": "Chapter Navigation",
   "上一步": "Previous Scene",
   "上一章节": "Previous Chapter",
