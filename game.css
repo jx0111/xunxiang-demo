@@ -132,6 +132,17 @@ body:has(.opening-view){background:#15110f}
 .rhythm-view .beats i{height:clamp(6px,.85vw,13px)}
 .rhythm-view .actions{display:flex}
 .rhythm-view .skip-rhythm{margin-inline-start:auto;order:1}
+.rhythm-drum{z-index:1}
+.rhythm-mallet{position:absolute;z-index:2;width:34%;height:auto;top:27%;pointer-events:none}
+.mallet-left{left:0;transform-origin:0 50%;transform:rotate(-18deg)}
+.mallet-right{right:0;transform-origin:100% 50%;transform:rotate(18deg)}
+.mallet-left.striking{animation:mallet-left-hit .24s ease-out}
+.mallet-right.striking{animation:mallet-right-hit .24s ease-out}
+@keyframes mallet-left-hit{0%{transform:rotate(7deg)}100%{transform:rotate(-18deg)}}
+@keyframes mallet-right-hit{0%{transform:rotate(-7deg)}100%{transform:rotate(18deg)}}
+.rhythm-surface,.rhythm-surface:hover,.rhythm-surface:focus-visible{position:absolute;z-index:3;left:12%;top:34%;width:76%;height:38%;border:0;background:transparent}
+.rhythm-surface:focus-visible{outline:2px solid #ffdc99}
+@media(prefers-reduced-motion:reduce){.mallet-left.striking,.mallet-right.striking{animation-duration:.01ms}}
 .watch-spirit{position:absolute;width:15%;height:36%;left:17%;top:45%;border:0;background:transparent;padding:0;touch-action:none;cursor:grab}
 .watch-spirit:active{cursor:grabbing}
 .watch-spirit:hover,.watch-spirit:active,.watch-spirit:focus-visible{background:transparent}

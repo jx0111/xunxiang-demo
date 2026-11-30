@@ -563,8 +563,14 @@ function rhythm() {
   const round = beatmap.rounds[save.round];
   if (!round) { go('dance'); return; }
   const label = '第二幕 · 敦煌鼓乐';
-  const token = reset(label,'drum'+save.round);
+  const token = reset(label,'rhythm-background');
   shell.classList.add('rhythm-view');
+  const drumArt = img('drum'+save.round,'layer rhythm-drum');
+  const demoMallet = img('mallet-left','rhythm-mallet mallet-left');
+  const playerMallet = img('mallet-right','rhythm-mallet mallet-right');
+  const drumSurface = button(stage,'',() => onBeat?.(),'rhythm-surface');
+  copy(drumSurface,'敲鼓（空格）','aria-label');
+  drumSurface.disabled = true;
   const status = el('p','',panel,'第 '+round.round+' / 3 轮 · 先听示范，再跟着亮起的节拍敲鼓。');
   const track = el('div','beats',panel);
   const slots = Array.from({length:16},(_,i) => el('i',round.slots.includes(i) ? 'target' : '',track));
@@ -579,18 +585,28 @@ function rhythm() {
   },'skip-rhythm');
   drum.disabled = true;
   function cursor(i) { slots.forEach((slot,j) => slot.classList.toggle('current',i===j)); }
+  function strike(mallet) {
+    mallet.classList.remove('striking');
+    void mallet.offsetWidth;
+    mallet.classList.add('striking');
+  }
   function begin() {
     start.disabled = true;
     copy(status,'听乐师示范……');
     audio = new Audio(media(round.filename));
-    audio.play().then(demo).catch(demo);
+    audio.play().then(() => demo(true)).catch(() => demo(false));
   }
-  function demo() {
+  function demo(playing) {
     if (version !== token) return;
     const epoch = performance.now();
+    let nextHit = 0;
     function sweep(now) {
       if (version !== token) return;
-      const t = now-epoch;
+      const t = playing ? audio.currentTime*1000 : now-epoch;
+      while (nextHit < round.target_offsets_seconds.length && t >= round.target_offsets_seconds[nextHit]*1000) {
+        strike(demoMallet);
+        nextHit++;
+      }
       if (t >= 5000) { cursor(-1); ready(); return; }
       cursor(Math.floor(t/312.5));
       requestAnimationFrame(sweep);
@@ -600,12 +616,14 @@ function rhythm() {
   function ready() {
     copy(status,'轮到你 · 从第一个亮格开始。');
     drum.disabled = false;
+    drumSurface.disabled = false;
     const epoch = performance.now()+850;
     const hits = new Set();
     let extras = 0;
     const tolerance = failure >= 2 ? 350 : 250;
     onBeat = () => {
       drumSound();
+      strike(playerMallet);
       const t = performance.now()-epoch;
       if (t < -tolerance) return;
       let nearest = -1, distance = Infinity;
@@ -624,12 +642,19 @@ function rhythm() {
       if (t >= 5000) {
         cursor(-1);
         drum.disabled = true;
+        drumSurface.disabled = true;
         onBeat = null;
         if (hits.size >= round.success_required && extras <= 1) {
           save.round++;
           persist();
           failure = 0;
-          if (save.round === 3) go('dance');
+          drumArt.src = media('drum'+save.round+'.webp');
+          if (save.round === 3) {
+            ensemble = new Audio(media('ensemble.wav'));
+            ensemble.loop = true;
+            ensemble.play().catch(() => {});
+            later(1200,() => go('dance'),token);
+          }
           else {
             copy(status,'通过 · 命中 '+hits.size+' / '+round.hit_count);
             button(row,'下一轮',rhythm);
@@ -939,10 +964,11 @@ const scenes = {
   },
   rhythm,
   dance:() => {
-    ensemble?.pause();
-    ensemble = new Audio(media('ensemble.wav'));
-    ensemble.loop = true;
-    ensemble.play().catch(() => {});
+    if (!ensemble) {
+      ensemble = new Audio(media('ensemble.wav'));
+      ensemble.loop = true;
+      ensemble.play().catch(() => {});
+    }
     clip('第二幕 · 壁画复苏','dance','dance',() =>
       clip('第三幕 · 丝路集市','transition','market',() => go('market')),
       {playbackRate:2});
