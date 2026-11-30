@@ -11,6 +11,8 @@ const languageKey = 'grotto-journey-language';
 const languageButtons = document.querySelectorAll('[data-game-lang]');
 let language = 'zh-Hans';
 try { if (localStorage.getItem(languageKey) === 'en') language = 'en'; } catch {}
+const launchLanguage = new URLSearchParams(window.location.search).get('lang');
+if (launchLanguage === 'en' || launchLanguage === 'zh-Hans') language = launchLanguage;
 let refreshDialogue = null;
 function setFullscreen(active) {
   document.body.classList.toggle('game-fullscreen',active);
@@ -239,13 +241,7 @@ function menu(ignite=false) {
   }
   entry('继续寻像',27,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene));
   entry('重新开始',39,'restart-lit',start);
-  entry('背包',51,'bag-lit',bag,14);
   entry('成就',63,'awards-lit',achievements,14);
-}
-function bag() {
-  reset('背包','menu');
-  el('p','',panel,save.bag.length ? save.bag.join(' · ') : '背包还是空的。');
-  button(actions(),'返回主菜单',menu);
 }
 const awards = ['未选择的路','博物馆不妙夜','第一次出门远行','种下一棵树最好的时间'];
 function achievements() {
@@ -1021,6 +1017,11 @@ for (const button of languageButtons) {
   button.onclick = () => {
     language = button.dataset.gameLang;
     try { localStorage.setItem(languageKey,language); } catch {}
+    if (launchLanguage === 'en' || launchLanguage === 'zh-Hans') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang',language);
+      try { window.history.replaceState(null,'',url); } catch {}
+    }
     updateLanguage();
   };
 }
