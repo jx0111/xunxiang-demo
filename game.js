@@ -206,10 +206,10 @@ function menu(ignite=false) {
   stopEnsemble();
   screen = 'menu';
   const first = save.scene === 'intro' && !save.started && !save.awards.length;
-  const act = save.items.length === 5 ? 3 : save.round === 3 ? 2 : save.room.length === 6 ? 1 : 0;
-  reset('',first ? 'opening' : act ? 'menu-act'+act : 'menu-lit');
+  const act = save.awards.includes(2) ? 3 : save.round >= 3 ? 2 : save.room.length === 6 ? 1 : 0;
+  reset('',first ? 'opening' : 'menu-revised'+(act+1));
   shell.classList.add('opening-view');
-  img('menu','layer english-menu');
+  img(first ? 'menu' : 'menu-background'+(act+1),'layer english-menu');
   if (ignite === true) img('lamp-off','layer lamp-off');
   button(stage,'清除存档',() => {
     if (!confirm(translate('清除本游戏的所有进度和成就，从头开始？'))) return;
@@ -229,19 +229,20 @@ function menu(ignite=false) {
     panoramaX = 0;
     go('intro');
   }
-  function entry(label,y,asset,fn,w=24) {
+  function entry(label,y,asset,fn,w=24,offset=0) {
     const hit = button(stage,'',fn,'menu-hit');
     el('span','menu-lettering',hit,label);
     position(hit,49,y,w,10);
-    img(asset,'layer menu-glow');
+    const glow = img(asset,'layer menu-glow');
+    if (offset) glow.style.translate = '0 '+offset+'%';
   }
   if (first) {
     entry('开始',51,'start-lit',start,17);
     return;
   }
-  entry('继续寻像',27,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene));
-  entry('重新开始',39,'restart-lit',start);
-  entry('成就',63,'awards-lit',achievements,14);
+  entry('继续寻像',34,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene),24,7);
+  entry('重新开始',46,'restart-lit',start,24,7);
+  entry('成就',58,'awards-lit',achievements,14,-5);
 }
 const awards = ['未选择的路','博物馆不妙夜','第一次出门远行','种下一棵树最好的时间'];
 function achievements() {
