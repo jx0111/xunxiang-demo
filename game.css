@@ -56,8 +56,8 @@ body:has(.opening-view){background:#15110f}
 .story-view #stage{container-type:inline-size}
 .story-view .portrait{height:58%;bottom:-3%;z-index:1}
 .story-view .portrait.right{right:3%}.story-view .portrait.left{left:3%}
-.dialogue-box,.story-options button{color:#35312a;background:#e5ddc59e;text-shadow:0 1px 2px #241b1b42;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
-.dialogue-box{position:absolute;bottom:6.7%;left:7.6%;right:16%;min-height:21%;padding:1.4% 12% 3.7% 6%;border-radius:2.4cqw}
+.dialogue-box,.story-options button{color:#35312a;background:#e8d6b59e;text-shadow:0 1px 2px #241b1b42;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.dialogue-box{position:absolute;bottom:6.7%;left:7.6%;right:16%;min-height:21%;padding:1.4% 12% 3.7% 6%;border:1px solid #c28b55;border-radius:2.4cqw;background:linear-gradient(135deg,#d69c5bcc 0%,#efd8adb8 1.2%,#efdbb99e 12%,#e8d6b56b 100%);box-shadow:inset 0 0 0 1px #fff0d63d,0 1px 5px #20130b44}
 .dialogue-box p{margin:0;font-size:clamp(.9rem,2.16cqw,1.55rem);line-height:1.45}
 .story-view .dialogue-box{z-index:1}
 .speaker-left .dialogue-box{left:16%;right:7.6%;padding-left:12%;padding-right:6%}
