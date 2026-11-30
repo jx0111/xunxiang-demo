@@ -234,7 +234,7 @@ function menu(ignite=false) {
     el('span','menu-lettering',hit,label);
     position(hit,49,y,w,10);
     const glow = img(asset,'layer menu-glow');
-    if (label === '成就') glow.style.translate = '-0.55% -10.5%';
+    if (label === '成就') glow.style.translate = '-3% 2.8%';
     else if (offset) glow.style.translate = '-0.55% '+offset+'%';
   }
   if (first) {
