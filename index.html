@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>石窟寻像</title>
+<link rel="stylesheet" href="game.css?v=scene-navigation-mobile">
+<script defer src="media/beats.js"></script>
+<script defer src="english.js?v=scene-navigation-mobile"></script>
+<script defer src="game.js?v=mobile-release"></script>
+<body>
+<main class="shell">
+<div id="language" role="group" aria-label="语言 / Language">
+  <button type="button" data-game-lang="en" lang="en" aria-pressed="false">EN</button>
+  <button type="button" data-game-lang="zh-Hans" lang="zh-Hans" aria-pressed="true">简体中文</button>
+</div>
+<nav id="chapter-navigation" aria-label="章节导航" hidden>
+  <button id="previous-step" type="button">上一步</button>
+  <button id="previous-chapter" type="button">上一章节</button>
+  <button id="next-chapter" type="button">下一章节</button>
+</nav>
+<header><strong>石窟寻像</strong><span id="chapter"></span><button id="menu">主菜单</button></header>
+<section id="stage" aria-label="游戏场景"></section>
+<section id="panel" aria-live="polite"></section>
+</main>
+</body>
+</html>
