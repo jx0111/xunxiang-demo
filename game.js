@@ -105,9 +105,9 @@ function button(parent, label, fn, cls) {
   node.onclick = fn;
   return node;
 }
-function img(name, cls='layer', parent=stage) {
+function img(name, cls='layer', parent=stage, extension='webp') {
   const art = el('img',cls,parent);
-  art.src = media(name + '.webp');
+  art.src = media(name + '.' + extension);
   art.alt = '';
   art.draggable = false;
   return art;
@@ -229,13 +229,12 @@ function menu(ignite=false) {
     panoramaX = 0;
     go('intro');
   }
-  function entry(label,y,asset,fn,w=24,offset=0) {
+  function entry(label,y,asset,fn,w=24,offset=0,extension='webp') {
     const hit = button(stage,'',fn,'menu-hit');
     el('span','menu-lettering',hit,label);
     position(hit,49,y,w,10);
-    const glow = img(asset,'layer menu-glow');
-    if (label === '成就') glow.style.translate = '-0.55% -5.3%';
-    else if (offset) glow.style.translate = '-0.55% '+offset+'%';
+    const glow = img(asset,'layer menu-glow',stage,extension);
+    if (offset) glow.style.translate = '-0.55% '+offset+'%';
   }
   if (first) {
     entry('开始',51,'start-lit',start,17);
@@ -243,7 +242,7 @@ function menu(ignite=false) {
   }
   entry('继续寻像',34,'continue-lit',() => go(endingChoices[save.scene] ?? save.scene),24,6.7);
   entry('重新开始',46,'restart-lit',start,24,6.7);
-  entry('成就',58,'awards-lit',achievements,14,-5.3);
+  entry('成就',58,'awards-highlight',achievements,14,0,'png');
 }
 const awards = ['未选择的路','博物馆不妙夜','第一次出门远行','种下一棵树最好的时间'];
 function achievements() {
