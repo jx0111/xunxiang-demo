@@ -297,6 +297,13 @@ function ending(label,background,id,asset,lines) {
     button(row,'回到主菜单',menu);
   },token);
 }
+function rightPortrait(portrait,bg) {
+  const chapterIndex = chapters.findIndex(group => group.includes(screen));
+  const translucent = (chapterIndex >= 1 && chapterIndex <= 3
+    && (screen !== 'wake' || bg === 'room'))
+    || (screen === 'reveal' && bg === null);
+  return portrait === 'hero' && translucent ? 'hero-translucent' : portrait;
+}
 function dialogue(label,bg,lines,done,keepPortrait=false) {
   let index = 0;
   let box, portraitNode, detailNode;
@@ -318,7 +325,7 @@ function dialogue(label,bg,lines,done,keepPortrait=false) {
     const message = el('p',effect === 'shock' ? 'shocked-line' : '',box);
     message.setAttribute('aria-live','polite');
     if (portrait && (!keepPortrait || !portraitNode)) {
-      portraitNode = img(portrait,'portrait '+(left ? 'left' : 'right'));
+      portraitNode = img(left ? portrait : rightPortrait(portrait,bg),'portrait '+(left ? 'left' : 'right'));
       if (effect === 'shake') portraitNode.classList.add('portrait-shake');
     }
     if (effect === 'shadow') img('shadow','approaching-shadow');
@@ -362,7 +369,7 @@ function choice(label,bg,prompt,options,portrait) {
     shell.classList.add('story-view');
     const box = el('div','dialogue-box',stage);
     el('p','',box,prompt);
-    img(portrait,'portrait right');
+    img(rightPortrait(portrait,bg),'portrait right');
     const row = el('div','story-options',stage);
     options.forEach(([label,fn]) => button(row,label,fn));
     return;
